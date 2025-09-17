@@ -1,7 +1,3 @@
-### Bienvenido a la wiki de Alzheimer-Classification-ML!
-
-A continuación, encontrará la documentación de los distintos puntos y análisis que se llevaron a cabo en la realización de los modelos predictivos para un conjunto de datos (dataset) sobre la enfermedad de Alzheimer.
-
 ## 1. Análisis preliminar del problema
 
 ## 2. Análisis exploratorio de datos (EDA)

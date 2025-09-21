@@ -2,7 +2,61 @@
 
 ## 2. Análisis exploratorio de datos (EDA)
 
+### Distribuciones de las variables
+El dataset contiene 2,149 pacientes con 35 características distribuidas en diferentes categorías:
+
+**Variables demográficas y de estilo de vida:**
+- Edad promedio 75 años (rango 60-90), con distribución equilibrada entre géneros (~50% cada uno).
+- BMI promedio 27.66 (sobrepeso), consumo de alcohol promedio 10 unidades semanales, actividad física promedio 5 horas semanales.
+- Calidad de dieta promedio 5/10, calidad de sueño promedio 7/10.
+
+**Variables de historial médico:**
+- Mayoría de pacientes caucásicos, nivel educativo más frecuente es High School (valor 1).
+- Gran mayoría no presenta factores de riesgo: no fuman (valor 0), no tienen enfermedades cardiovasculares, diabetes, depresión, traumatismos craneales o hipertensión.
+
+**Variables clínicas y de evaluación cognitiva:**
+- MMSE promedio 14.76/30, evaluación funcional promedio 5.08/10, ADL promedio 5/10.
+- Estos valores indican deterioro cognitivo moderado en la población estudiada.
+- Variables de síntomas cognitivos (confusión, desorientación, etc.) presentan baja prevalencia.
+
+### Estadísticos descriptivos
+Los estadísticos descriptivos revelan características importantes del dataset:
+- **Escalas muy diferentes**: Las variables presentan rangos muy dispares (ej. MMSE 0-30 vs colesterol total 150-300 mg/dL), lo que justifica la necesidad de estandarización para algoritmos sensibles a la escala.
+- **Distribución de valores**: La mayoría de variables binarias (factores de riesgo) presentan baja prevalencia, mientras que las variables continuas muestran distribuciones relativamente normales.
+- **Población objetivo**: Los valores promedio indican una población de adultos mayores (75 años promedio) con deterioro cognitivo moderado.
+
+### Correlaciones entre variables
+Las correlaciones más fuertes se concentran en variables cognitivas vs diagnóstico, confirmando que las 5 variables más importantes son todas de evaluación cognitiva y funcional:
+1. FunctionalAssessment - Diagnosis: -0.36
+2. ADL - Diagnosis: -0.33  
+3. MemoryComplaints - Diagnosis: 0.31
+4. MMSE - Diagnosis: -0.24
+5. BehavioralProblems - Diagnosis: 0.22
+
+### Relación entre variables predictoras y el target (Diagnosis)
+Esta sección confirma y profundiza los hallazgos del análisis de correlaciones previo. Las variables con mayor correlación, por valor absoluto, con el diagnóstico son: FunctionalAssessment (0.36), ADL (0.33), MemoryComplaints (0.31), MMSE (0.24) y BehavioralProblems (0.22). Lo cual es consistente con el análisis de correlaciones previo, pero con valores absolutos.
+
+**Interpretación de correlaciones:**
+- **Correlaciones negativas** (FunctionalAssessment, ADL, MMSE): Menores puntajes en evaluaciones cognitivas predicen mayor probabilidad de Alzheimer, lo cual es clínicamente coherente ya que puntajes bajos indican deterioro cognitivo.
+- **Correlaciones positivas** (MemoryComplaints, BehavioralProblems): La presencia de estos problemas incrementa el riesgo de diagnóstico de Alzheimer.
+
+**Hallazgos relevantes:**
+- Las 5 variables más predictivas pertenecen todas a la categoría de evaluaciones cognitivas y funcionales, confirmando que el deterioro cognitivo es el factor más determinante.
+- Notablemente, el historial familiar de Alzheimer (FamilyHistoryAlzheimers) no tiene una correlación significativa con el diagnóstico de Alzheimer, lo cual resulta inesperado ya que se esperaba que fuera una variable más importante para predecir el diagnóstico. Para más detalles, ver la interpretación de la sección 2.5.
+
 ## 3. Procesamiento de datos
+
+### Manejo de valores nulos
+No se requirió imputación de datos ya que el análisis exploratorio confirmó que no existen valores NaN en el dataset (total_nan = 0). Todas las 35 columnas presentan 2,149 valores no nulos.
+
+### Codificación de variables categóricas
+No se realizó codificación de variables categóricas porque todas las columnas relevantes ya están codificadas numéricamente. Según la interpretación de la sección 2.1, todas las columnas son numéricas excepto DoctorInCharge (que es de tipo object). Pero como DoctorInCharge no es relevante para el modelo (al igual que PatientID), no fue necesaria la conversión de variables categóricas a numéricas en el procesamiento de datos.
+
+### Normalización o estandarización
+Se implementó estandarización usando StandardScaler en un pipeline debido a que las variables presentan escalas muy diferentes (ej. edad 60-90 vs colesterol 150-300 mg/dL), tal como se justifica en la nota de la sección 2.2. Esto es crítico para algoritmos basados en distancias como KNN.
+
+### Reducción de dimensionalidad
+Se eliminaron 2 columnas irrelevantes: PatientID (identificador único) y DoctorInCharge (información confidencial en forma de string repetitivo "XXXConfid" para cada fila). No se aplicaron técnicas adicionales de reducción dimensional como PCA ya que el dataset tiene un número manejable de características (33 variables predictoras después de eliminar las columnas irrelevantes) y todas mostraron potencial valor predictivo (excluyendo a Diagnosis) en el análisis exploratorio.
 
 ## 4. Entrenamiento de modelos
 

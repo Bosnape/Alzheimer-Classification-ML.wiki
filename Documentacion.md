@@ -1,5 +1,87 @@
 ## 1. Análisis preliminar del problema
 
+### A. Clasificación del Problema y Variable Objetivo
+
+El presente estudio aborda un problema de **clasificación binaria supervisada** en el ámbito del diagnóstico médico asistido por inteligencia artificial. La naturaleza binaria del problema deriva de la necesidad de discernir entre dos estados clínicos mutuamente excluyentes: la presencia o ausencia de la enfermedad de Alzheimer en pacientes evaluados.
+
+**Fundamentación de la clasificación**: La variable objetivo `Diagnosis` presenta una distribución dicotómica discreta, donde:
+- Valor 0: Representa el diagnóstico negativo de Alzheimer (clase negativa)
+- Valor 1: Corresponde al diagnóstico positivo de Alzheimer (clase positiva)
+
+Esta estructura binaria responde a la necesidad clínica fundamental de establecer un criterio diagnóstico claro que permita la toma de decisiones médicas. Desde la perspectiva del aprendizaje automático, la clasificación binaria permite implementar algoritmos especializados en distinguir entre dos categorías bien definidas, optimizando métricas específicas como sensibilidad y especificidad, cruciales en aplicaciones médicas.
+
+**Variable objetivo (target)**: `Diagnosis` constituye la variable dependiente que los modelos predictivos buscarán estimar a partir de las variables predictoras. Su elección como target se fundamenta en su relevancia clínica directa, representando el desenlace diagnóstico que determina la intervención terapéutica y el manejo posterior del paciente.
+
+### B. Taxonomía de Variables Predictoras
+
+El dataset presenta un conjunto multivariado de 35 características que pueden clasificarse según su naturaleza y escala de medición:
+
+### Variables Cuantitativas Continuas
+- **Parámetros demográficos**: `Age` (edad en años)
+- **Indicadores antropométricos**: `BMI` (índice de masa corporal)
+- **Variables de estilo de vida**: 
+  - `AlcoholConsumption` (consumo semanal de alcohol)
+  - `PhysicalActivity` (horas de actividad física semanal)
+  - `DietQuality` (calidad de dieta en escala 0-10)
+  - `SleepQuality` (calidad de sueño en escala 0-10)
+- **Mediciones clínicas**:
+  - `SystolicBP` y `DiastolicBP` (presión arterial sistólica y diastólica)
+  - Perfil lipídico: `CholesterolTotal`, `CholesterolLDL`, `CholesterolHDL`, `CholesterolTriglycerides`
+- **Escalas de evaluación cognitiva**:
+  - `MMSE` (Mini-Mental State Examination, 0-30 puntos)
+  - `FunctionalAssessment` (evaluación funcional, 0-10 puntos)
+  - `ADL` (Activities of Daily Living, 0-10 puntos)
+
+### Variables Cualitativas Binarias
+- **Factores de riesgo convencionales**:
+  - `Gender` (género)
+  - `Smoking` (tabaquismo)
+  - `FamilyHistoryAlzheimers` (historia familiar de Alzheimer)
+  - `CardiovascularDisease` (enfermedad cardiovascular)
+  - `Diabetes` (diabetes mellitus)
+  - `Depression` (depresión)
+  - `HeadInjury` (traumatismo craneoencefálico)
+  - `Hypertension` (hipertensión arterial)
+- **Manifestaciones clínicas**:
+  - `MemoryComplaints` (quejas de memoria)
+  - `BehavioralProblems` (problemas conductuales)
+  - `Confusion` (confusión)
+  - `Disorientation` (desorientación)
+  - `PersonalityChanges` (cambios de personalidad)
+  - `DifficultyCompletingTasks` (dificultad para completar tareas)
+  - `Forgetfulness` (olvidos)
+
+### Variables Cualitativas Ordinales
+- `EducationLevel` (nivel educativo con codificación ordinal: 0-Ninguno, 1-High School, 2-Bachelor's, 3-Postgrado)
+
+### Variables Cualitativas Nominales
+- `Ethnicity` (grupo étnico: 0-Caucásico, 1-Afroamericano, 2-Asiático, 3-Otro)
+
+### Variables Identificadoras (Excluidas del modelo)
+- `PatientID` (identificador único del paciente)
+- `DoctorInCharge` (médico responsable, formato texto)
+
+Esta diversidad de tipos variables requiere estrategias de preprocesamiento diferenciadas, particularmente para las variables categóricas que necesitarán encoding apropiado antes de su incorporación a los algoritmos de machine learning.
+
+### C. Protocolo de Generación de Datos
+
+El dataset analizado constituye un conjunto de datos **sintético** generado computationalmente para simular las características epidemiológicas y clínicas de una población con riesgo de enfermedad de Alzheimer. Su procedencia de la plataforma Kaggle bajo la autoría de Rabie El Kharoua indica su naturaleza didáctica y de investigación metodológica.
+
+**Metodología de generación**: Los datos fueron creados mediante algoritmos de simulación que replican las distribuciones estadísticas y correlaciones encontradas en literatura médica especializada sobre Alzheimer. Este approach permite:
+
+1. **Preservación de privacidad**: Al no utilizar datos de pacientes reales, se eliminan concerns éticos y de confidencialidad
+2. **Control de calidad de datos**: Minimización de valores missing y outliers problemáticos
+3. **Balance de clases**: Posibilidad de generar distribuciones equilibradas entre casos y controles
+4. **Manipulación de variables**: Incorporación controlada de factores de riesgo con magnitudes específicas
+
+**Limitaciones inherentes**: Si bien los datos sintéticos permiten desarrollar y validar metodologías analíticas, presentan limitaciones en cuanto a:
+- Complejidad de interacciones biológicas reales
+- Variabilidad natural presente en poblaciones clínicas
+- Comorbilidades no modeladas adecuadamente
+- Sesgos de selección que podrían estar presentes en datos reales
+
+**Validez ecológica**: A pesar de su naturaleza sintética, el dataset mantiene coherencia clínico-epidemiológica con la literatura médica, representando adecuadamente los factores de riesgo establecidos y las manifestaciones clínicas típicas del Alzheimer, lo que permite su uso para el desarrollo de proof-of-concepts y validación de approaches analíticos.
+
 ## 2. Análisis exploratorio de datos (EDA)
 
 ### Distribuciones de las variables

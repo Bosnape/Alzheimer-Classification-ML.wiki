@@ -150,15 +150,44 @@ El modelo de Random Forest fue el que mejor se desempeñó. Obtuvo un accuracy e
 ### ¿Alguno presentó overfitting o underfitting? ¿Cómo lo detectó?
 * **KNN:** Muestra underfitting. Las métricas son bajas en todos los conjuntos (train, val y test), lo que indica que el modelo no logra capturar suficiente información de los datos.
 * **Random Forest:** Presentó un leve overfitting. En train tiene métricas casi perfectas (accuracy = 0.983, AUC = 0.999), muy superiores a validación y test. Sin embargo, como el desempeño en test sigue siendo alto, el overfitting no es crítico.
-* **DNN:** También tiene cierto overfitting, aunque más controlado que Random Forest. Por ejemplo, recall en train = 0.975 vs test = 0.855 y F1 en train = 0.923 vs test = 0.767. Se nota una disminución en estas métricas, pero el modelo generaliza de manera satisfactoria.
+* **DNN:** También tiene cierto overfitting, aunque más controlado que Random Forest. Por ejemplo, recall en train = 0.953 vs test = 0.855 y F1 en train = 0.883 vs test = 0.778. Se nota una disminución en estas métricas, pero el modelo generaliza de manera satisfactoria.
 
 ### ¿Cuál seleccionaría para producción y por qué?
 Random Forest es el mejor candidato:
 * Tiene las métricas más altas en test (Accuracy = 0.942, AUC = 0.951, F1 = 0.914).
 * A pesar del overfitting, generaliza muy bien.
 
-
 ## 5. Prueba con muestra artificial
+
+Esta sección evalúa el rendimiento del modelo Random Forest (seleccionado como el mejor modelo) utilizando un paciente artificial creado específicamente para analizar el comportamiento del algoritmo en casos límite. La muestra artificial fue diseñada con características que coinciden exactamente con los valores promedio del dataset en las variables más importantes.
+
+### Características del paciente artificial
+Se creó un paciente de 74 años con las siguientes características clave:
+- **Variables cognitivas**: MMSE de 14.76, FunctionalAssessment de 5.08 y ADL de 5.0 (todos exactamente en los valores promedio del dataset).
+- **Síntomas**: Presencia de quejas de memoria (MemoryComplaints = 1) pero sin problemas de comportamiento (BehavioralProblems = 0).
+- **Perfil demográfico**: Mujer caucásica con educación universitaria (Bachelor's) y BMI de 26.8.
+- **Historial médico**: Historia familiar de Alzheimer, diabetes e hipertensión, pero sin otras condiciones médicas.
+
+### Resultados de la predicción
+El modelo Random Forest clasificó al paciente como **"No Alzheimer"** con las siguientes probabilidades:
+- Probabilidad de No Alzheimer: 59.4%
+- Probabilidad de Alzheimer: 40.6%
+
+### Análisis e interpretación
+El resultado demuestra la capacidad del modelo para manejar casos límite de manera coherente. La clasificación como "No Alzheimer" con confianza moderada (59.4%) es apropiada considerando que:
+
+1. **Valores promedio en evaluaciones cognitivas**: Al tener exactamente los valores promedio del dataset en MMSE, FunctionalAssessment y ADL, el paciente se sitúa en una zona de riesgo pequeña pero considerable (~10% de por sí).
+
+2. **Factor determinante - quejas de memoria**: La presencia de quejas de memoria actúa como el elemento diferenciador clave que inclina la balanza hacia el riesgo, manteniendo al paciente en una zona de incertidumbre diagnóstica.
+
+3. **Comportamiento conservador del modelo**: El algoritmo adopta una postura prudente al no emitir un diagnóstico definitivo en casos límite, lo cual es clínicamente apropiado.
+
+### Validación de sensibilidad del modelo
+Para validar la sensibilidad del modelo, se realizó una prueba adicional modificando únicamente la variable MemoryComplaints de 1 a 0. Los resultados mostraron:
+- Probabilidad de Alzheimer se redujo drásticamente de 40.6% a 9.8% (reducción del ~30%)
+- Probabilidad de No Alzheimer aumentó de 59.4% a 90.2%
+
+Esta variación confirma que el modelo responde de manera lógica y coherente a los cambios en las variables más importantes, demostrando su capacidad para captar las sutilezas clínicas del diagnóstico de Alzheimer y su alta sensibilidad a las características que efectivamente distinguen entre pacientes con y sin la enfermedad.
 
 ## 6. Analisis de K-Fold and Leave-One-Out Cross Validations
 

@@ -67,7 +67,7 @@ Esta diversidad de tipos variables requiere estrategias de preprocesamiento dife
 
 El dataset analizado constituye un conjunto de datos **sintético** generado computationalmente para simular las características epidemiológicas y clínicas de una población con riesgo de enfermedad de Alzheimer. Su procedencia de la plataforma Kaggle bajo la autoría de Rabie El Kharoua indica su naturaleza didáctica y de investigación metodológica.
 
-**Metodología de generación**: Los datos fueron creados mediante algoritmos de simulación que replican las distribuciones estadísticas y correlaciones encontradas en literatura médica especializada sobre Alzheimer. Este approach permite:
+**Metodología de generación**: Los datos fueron creados mediante algoritmos de simulación que replican las distribuciones estadísticas y correlaciones encontradas en la literatura médica especializada sobre Alzheimer. Este approach permite:
 
 1. **Preservación de privacidad**: Al no utilizar datos de pacientes reales, se eliminan concerns éticos y de confidencialidad
 2. **Control de calidad de datos**: Minimización de valores missing y outliers problemáticos
@@ -129,7 +129,7 @@ Esta sección confirma y profundiza los hallazgos del análisis de correlaciones
 ## 3. Procesamiento de datos
 
 ### Manejo de valores nulos
-No se requirió imputación de datos ya que el análisis exploratorio confirmó que no existen valores NaN en el dataset (total_nan = 0). Todas las 35 columnas presentan 2,149 valores no nulos.
+No se requirió imputación de datos ya que el análisis exploratorio confirmó que no existen valores NaN en el dataset (total_nan = 0). Todas las 35 columnas presentan 2149 valores no nulos.
 
 ### Codificación de variables categóricas
 No se realizó codificación de variables categóricas porque todas las columnas relevantes ya están codificadas numéricamente. Según la interpretación de la sección 2.1, todas las columnas son numéricas excepto DoctorInCharge (que es de tipo object). Pero como DoctorInCharge no es relevante para el modelo (al igual que PatientID), no fue necesaria la conversión de variables categóricas a numéricas en el procesamiento de datos.
@@ -142,7 +142,7 @@ Se eliminaron 2 columnas irrelevantes: PatientID (identificador único) y Doctor
 
 ## 4. Entrenamiento de modelos
 
-En el archivo `alzheimer_ml_analysis.ipynb` desarrollamos un análisis extenso del desarrollo de cada uno de los modelos junto a las respuestas planteadas para esta sección de la entrega. A continuación incluimos un resúmen de los resultados obtenidos.
+En el archivo `alzheimer_ml_analysis.ipynb` desarrollamos un análisis extenso del desarrollo de cada uno de los modelos junto a las respuestas planteadas para esta sección de la entrega. A continuación incluimos un resumen de los resultados obtenidos.
 
 ### ¿Cuál modelo tuvo mejor desempeño?
 El modelo de Random Forest fue el que mejor se desempeñó. Obtuvo un accuracy en test de 0.942, F1-score de 0.914 y AUC de 0.951, vemos que los valores de estas tres métricas son muy altos y representan un buen balance del modelo, que fue seguido en desempeño por la DNN, y finalmente KNN. 
@@ -235,7 +235,7 @@ Para cada observación _i_ en el dataset:
 * Se entrena el modelo con las _n-1_ observaciones restantes.
 * Se evalúa el modelo con la observación _i_ (que quedó afuera).
 * Se guarda el error o métrica correspondiente.
-Al final, se calcula el promedio de los errores de las _n_ iteraciones, ese será el estimador del error de generalización del modelo.
+Al final, se calcula el promedio de los errores de las _n_ iteraciones; ese será el estimador del error de generalización del modelo.
 
 ### Beneficios:
 
@@ -245,18 +245,18 @@ Al final, se calcula el promedio de los errores de las _n_ iteraciones, ese ser�
 
 ## Preguntas:
 
-### ¿Son aplicables estas estrategias al dataset elegido?
+### ¿Son aplicables estas estrategias al dataset en cuestión?
 
-Si, estas estrategias son aplicables al dataset de Alzheimer.
-* Como se trata de un dataset médico, los datos suelen ser limitados por la complejidad de recolección de muestras. En estos casos, aprovechar al máximo cada muestra es muy conveniente.
-* LOOCV entrenaría el modelo tantas veces como pacientes hayan en el dataset. Cada paciente sería dejado afuera una vez para ver cómo el modelo generaliza con respecto a él.
+Sí, estas estrategias son aplicables al dataset de Alzheimer.
+* Como se trata de un dataset médico, los datos suelen ser limitados por la complejidad de la recolección de muestras. En estos casos, aprovechar al máximo cada muestra es muy conveniente.
+* LOOCV entrenaría el modelo tantas veces como pacientes haya en el dataset. Cada paciente sería dejado afuera una vez para ver cómo el modelo generaliza con respecto a él.
 * K-fold también es aplicable y sería más eficiente computacionalmente que LOOCV.
 
 ### ¿Qué beneficios tendrían frente al esquema de validación tradicional (train/val/test)?
 
-Con el esquema tradicional se pierden muchas muestras a la hora de entrenar el modelo. Además, los resultados dependen de cómo se hizo la partición (puede que un set de datos tenga más pacientes positivos o más datos ruidosos). Al implementar estrategias de validación cruzada como LOOCV o K-Fold cada muestra es usada en entrenamiento casi siempre, y también es usada alguna vez para validación. Por otro lado al promediar resultados de múltiples particiones se reduce el riesgo de que las métricas de validación estén sesgadas por una mala partición.  
+Con el esquema tradicional se pierden muchas muestras a la hora de entrenar el modelo. Además, los resultados dependen de cómo se hizo la partición (puede que un set de datos tenga más pacientes positivos o más datos ruidosos). Al implementar estrategias de validación cruzada como LOOCV o K-Fold cada muestra es usada en entrenamiento casi siempre, y también es usada alguna vez para validación. Por otro lado, al promediar resultados de múltiples particiones se reduce el riesgo de que las métricas de validación estén sesgadas por una mala partición.  
 
-En conclusión se pueden aplicar para aprovechar de mejor manera los datos de los pacientes. Lo más práctico sería usar K-Fold en lugar de train/val/test, y considerar LOOCV si el dataset es muy pequeño y el tiempo de cómputo no es una limitación.
+En conclusión, se pueden aplicar para aprovechar de mejor manera los datos de los pacientes. Lo más práctico sería usar K-Fold en lugar de train/val/test, y considerar LOOCV si el dataset es muy pequeño y el tiempo de cómputo no es una limitación.
 
 
 

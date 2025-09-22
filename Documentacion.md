@@ -156,7 +156,6 @@ El modelo de Random Forest fue el que mejor se desempeñó. Obtuvo un accuracy e
 Random Forest es el mejor candidato:
 * Tiene las métricas más altas en test (Accuracy = 0.942, AUC = 0.951, F1 = 0.914).
 * A pesar del overfitting, generaliza muy bien.
-* Presentó los resultados deseados en la matriz de confusión (mas FP que FN al tratarse de un diagnóstico médico).
 
 
 ## 5. Prueba con muestra artificial

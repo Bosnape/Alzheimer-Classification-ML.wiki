@@ -148,7 +148,7 @@ En el archivo `alzheimer_ml_analysis.ipynb` desarrollamos un análisis extenso d
 El modelo de Random Forest fue el que mejor se desempeñó. Obtuvo un accuracy en test de 0.942, F1-score de 0.914 y AUC de 0.951, vemos que los valores de estas tres métricas son muy altos y representan un buen balance del modelo, que fue seguido en desempeño por la DNN, y finalmente KNN. 
 
 ### ¿Alguno presentó overfitting o underfitting? ¿Cómo lo detectó?
-* **KNN:** Muestra underfitting. Las métricas son bajas en todos los conjuntos (train, val y test), lo que indica que el modelo no logra capturar suficiente información de los datos.
+* **KNN:** Muestra overfitting. Bajo rendimiento general con declive de las métricas entre los conjuntos (train, val y test), esto indica que el modelo no logra capturar suficiente información de los datos.
 * **Random Forest:** Presentó un leve overfitting. En train tiene métricas casi perfectas (accuracy = 0.983, AUC = 0.999), muy superiores a validación y test. Sin embargo, como el desempeño en test sigue siendo alto, el overfitting no es crítico.
 * **DNN:** También tiene cierto overfitting, aunque más controlado que Random Forest. Por ejemplo, recall en train = 0.953 vs test = 0.855 y F1 en train = 0.883 vs test = 0.778. Se nota una disminución en estas métricas, pero el modelo generaliza de manera satisfactoria.
 

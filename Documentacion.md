@@ -142,6 +142,23 @@ Se eliminaron 2 columnas irrelevantes: PatientID (identificador único) y Doctor
 
 ## 4. Entrenamiento de modelos
 
+En el archivo `alzheimer_ml_analysis.ipynb` desarrollamos un análisis extenso del desarrollo de cada uno de los modelos junto a las respuestas planteadas para esta sección de la entrega. A continuación incluimos un resúmen de los resultados obtenidos.
+
+### ¿Cuál modelo tuvo mejor desempeño?
+El modelo de Random Forest fue el que mejor se desempeñó. Obtuvo un accuracy en test de 0.942, F1-score de 0.914 y AUC de 0.951, vemos que los valores de estas tres métricas son muy altos y representan un buen balance del modelo, que fue seguido en desempeño por la DNN, y finalmente KNN. 
+
+### ¿Alguno presentó overfitting o underfitting? ¿Cómo lo detectó?
+* **KNN:** Muestra underfitting. Las métricas son bajas en todos los conjuntos (train, val y test), lo que indica que el modelo no logra capturar suficiente información de los datos.
+* **Random Forest:** Presentó un leve overfitting. En train tiene métricas casi perfectas (accuracy = 0.983, AUC = 0.999), muy superiores a validación y test. Sin embargo, como el desempeño en test sigue siendo alto, el overfitting no es crítico.
+* **DNN:** También tiene cierto overfitting, aunque más controlado que Random Forest. Por ejemplo, recall en train = 0.975 vs test = 0.855 y F1 en train = 0.923 vs test = 0.767. Se nota una disminución en estas métricas, pero el modelo generaliza de manera satisfactoria.
+
+### ¿Cuál seleccionaría para producción y por qué?
+Random Forest es el mejor candidato:
+* Tiene las métricas más altas en test (Accuracy = 0.942, AUC = 0.951, F1 = 0.914).
+* A pesar del overfitting, generaliza muy bien.
+* Presentó los resultados deseados en la matriz de confusión (mas FP que FN al tratarse de un diagnóstico médico).
+
+
 ## 5. Prueba con muestra artificial
 
 ## 6. Analisis de K-Fold and Leave-One-Out Cross Validations
